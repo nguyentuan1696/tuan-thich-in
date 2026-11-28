@@ -1,0 +1,9 @@
+# Built-in Bun formatter settings (same style as the old .prettierrc).
+[fmt]
+printWidth = 80
+tabWidth = 2
+semi = true
+singleQuote = false
+trailingComma = "es5"
+sortImports = true
+ignorePatterns = ["public/"]
