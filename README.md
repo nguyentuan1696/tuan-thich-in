@@ -17,6 +17,7 @@ A personal website for Tuan Nguyen — a little corner of the internet for shari
 - Bun as the static file server (`Bun.serve`); serves source files in dev and `dist/` in production
 - Bun's built-in linter and formatter (`bun lint`, `bun fmt`) — no ESLint/Prettier packages
 - External SVG sprite (`public/sprite.svg`) with `<use href="/sprite.svg#...">` icons
+- Multi-stage Dockerfile that builds with Bun and serves `dist/` as a non-root user
 
 ## Getting started
 
@@ -37,6 +38,20 @@ bun format:check  # Check formatting without writing (for CI)
 
 The production build emits `dist/index.html` (stylesheet link rewritten, HTML comments removed), one minified CSS bundle, and a copy of `public/`. The site is static: you can also open the source `index.html` directly in a browser.
 
+## Docker
+
+The Dockerfile builds `dist/` in a Bun build stage, then copies only the built site and `server.js` into a small runtime image running as the `bun` user:
+
+```bash
+docker build -t tuan-thich-in .
+docker run --rm -p 3000:3000 tuan-thich-in
+
+# Use a different host port
+docker run --rm -p 8080:8080 -e PORT=8080 tuan-thich-in
+```
+
+`bun start` defaults to port `3000` and binds to `0.0.0.0`, so port mapping works as expected.
+
 ## Project structure
 
 - `index.html` — homepage markup and metadata.
@@ -46,6 +61,8 @@ The production build emits `dist/index.html` (stylesheet link rewritten, HTML co
 - `dist/` — generated production output (gitignored).
 - `server.js` — minimal Bun static file server (source files in dev, `dist/` with `bun start`).
 - `bunfig.toml` — formatter options for `bun fmt`.
+- `Dockerfile` — multi-stage build and runtime image for production.
+- `.dockerignore` — keeps VCS, editor and generated files out of the image context.
 
 ## Additional notes
 
