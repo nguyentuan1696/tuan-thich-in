@@ -2,7 +2,8 @@
 FROM oven/bun:1.3.14-alpine AS build
 WORKDIR /app
 
-COPY package.json build.js index.html ./
+COPY package.json ./
+COPY build.js index.html ./
 COPY styles ./styles
 COPY public ./public
 

@@ -13,7 +13,7 @@ A personal website for Tuan Nguyen — a little corner of the internet for shari
 ## Tech stack
 
 - Plain HTML and CSS (no framework)
-- Bun's built-in bundler (`Bun.build`) combines all CSS into one minified, comment-free file for production
+- Bun's built-in CSS bundler (`Bun.build`, a port of Lightning CSS) inlines `@import`s, adds vendor prefixes, and emits one minified, comment-free CSS file
 - Bun as the static file server (`Bun.serve`); serves source files in dev and `dist/` in production
 - Bun's built-in linter and formatter (`bun lint`, `bun fmt`) — no ESLint/Prettier packages
 - External SVG sprite (`public/sprite.svg`) with `<use href="/sprite.svg#...">` icons
@@ -25,7 +25,7 @@ A personal website for Tuan Nguyen — a little corner of the internet for shari
 ```bash
 bun install     # No dependencies to install
 bun dev         # Dev server at http://localhost:3000 (source CSS files)
-bun build       # Bundle CSS into dist/assets/main-<hash>.css (minified, no comments)
+bun build       # Bundle CSS with Bun.build into dist/assets/main-<hash>.css
 bun start       # Serve the built site from dist/ (run bun build first)
 bun preview     # Build then serve the result
 PORT=8080 bun start  # Use a different port
@@ -35,7 +35,7 @@ bun format      # Format HTML, CSS, JS, JSON and Markdown
 bun format:check  # Check formatting without writing (for CI)
 ```
 
-`bun lint`, `bun fmt` and `Bun.build` are built into Bun, so there is nothing to install. Formatter options live in `bunfig.toml` (keeps the old Prettier style: 2 spaces, double quotes, `trailingComma = "es5"`).
+`bun lint`, `bun fmt` and `Bun.build` are built into Bun, so there is nothing to install. Bun's CSS bundler targets Edge 80+, Firefox 78+, Chrome 80+, Safari 14+ and Opera 67+ by default. Formatter options live in `bunfig.toml` (keeps the old Prettier style: 2 spaces, double quotes, `trailingComma = "es5"`).
 
 The production build emits `dist/index.html` (stylesheet link rewritten, HTML comments removed), one minified CSS bundle, and a copy of `public/`. The site is static: you can also open the source `index.html` directly in a browser.
 
@@ -71,7 +71,7 @@ Vercel routes traffic to port `80` by default, which the image already uses. To 
 - `index.html` — homepage markup and metadata.
 - `styles/` — `main.css` imports reset, typography and component styles.
 - `public/` — static assets (favicon, OG image, Ninh Binh illustration, `sprite.svg` icon sprite).
-- `build.js` — bundles CSS with `Bun.build`, rewrites the stylesheet link, copies assets to `dist/`.
+- `build.js` — bundles CSS with `Bun.build`, uses Bun's content hash, rewrites the stylesheet link, copies assets to `dist/`.
 - `dist/` — generated production output (gitignored).
 - `server.js` — minimal Bun static file server (source files in dev, `dist/` with `bun start`).
 - `bunfig.toml` — formatter options for `bun fmt`.
