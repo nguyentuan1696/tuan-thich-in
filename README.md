@@ -18,6 +18,7 @@ A personal website for Tuan Nguyen — a little corner of the internet for shari
 - Bun's built-in linter and formatter (`bun lint`, `bun fmt`) — no ESLint/Prettier packages
 - External SVG sprite (`public/sprite.svg`) with `<use href="/sprite.svg#...">` icons
 - Multi-stage Dockerfile that builds with Bun and serves `dist/` as a non-root user
+- Vercel Container runtime deployment from the root `Dockerfile` (`vercel.json` pins the Container framework)
 
 ## Getting started
 
@@ -40,17 +41,30 @@ The production build emits `dist/index.html` (stylesheet link rewritten, HTML co
 
 ## Docker
 
-The Dockerfile builds `dist/` in a Bun build stage, then copies only the built site and `server.js` into a small runtime image running as the `bun` user:
+The Dockerfile builds `dist/` in a Bun build stage, then copies only the built site and `server.js` into a small runtime image running as the `bun` user. The image listens on port `80` to match Vercel's Container runtime default:
 
 ```bash
 docker build -t tuan-thich-in .
-docker run --rm -p 3000:3000 tuan-thich-in
+docker run --rm -p 3000:80 tuan-thich-in
 
 # Use a different host port
 docker run --rm -p 8080:8080 -e PORT=8080 tuan-thich-in
 ```
 
-`bun start` defaults to port `3000` and binds to `0.0.0.0`, so port mapping works as expected.
+`bun dev` and `bun start` still default to port `3000` outside the image. The server binds to `0.0.0.0` and stops accepting new connections on `SIGTERM`.
+
+## Deploying to Vercel
+
+Vercel can build a plain root `Dockerfile` with its Container runtime. `vercel.json` sets `"framework": "container"` so the Dockerfile is used even if another framework is detected.
+
+```bash
+vercel               # preview deployment
+vercel --prod        # production deployment
+```
+
+For an existing project, you can also run `vercel project update --framework container --yes`. A `Dockerfile.vercel` would take precedence over a detected framework, but is not needed here.
+
+Vercel routes traffic to port `80` by default, which the image already uses. To use another port, set `PORT` in the Vercel project settings and map that same port in the container. No build command or output directory needs to be configured: the Dockerfile runs `bun run build` itself.
 
 ## Project structure
 
@@ -63,6 +77,7 @@ docker run --rm -p 8080:8080 -e PORT=8080 tuan-thich-in
 - `bunfig.toml` — formatter options for `bun fmt`.
 - `Dockerfile` — multi-stage build and runtime image for production.
 - `.dockerignore` — keeps VCS, editor and generated files out of the image context.
+- `vercel.json` — pins Vercel's Container framework for the root Dockerfile.
 
 ## Additional notes
 

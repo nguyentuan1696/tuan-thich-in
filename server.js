@@ -52,7 +52,7 @@ function resolveFile(pathname) {
     : filePath;
 }
 
-Bun.serve({
+const server = Bun.serve({
   port,
   async fetch(request) {
     const filePath = resolveFile(new URL(request.url).pathname);
@@ -71,5 +71,8 @@ Bun.serve({
     });
   },
 });
+
+// Let platform shutdowns (e.g. Vercel's SIGTERM) finish in-flight requests.
+process.on("SIGTERM", () => server.stop(false));
 
 console.log(`Serving ${root} at http://localhost:${port}`);
