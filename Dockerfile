@@ -1,23 +1,13 @@
-# Build stage: bundle CSS and assemble dist/
-FROM oven/bun:1.3.14-alpine AS build
-WORKDIR /app
+FROM oven/bun:1.3.14-alpine
 
-COPY package.json ./
-COPY build.js index.html ./
-COPY styles ./styles
-COPY public ./public
-
-RUN bun run build
-
-# Runtime stage: serve only the built site
-FROM oven/bun:1.3.14-alpine AS runtime
 WORKDIR /app
 
 # Vercel routes container traffic to port 80 by default; PORT can override it.
 ENV PORT=80
 
-COPY package.json server.js ./
-COPY --from=build /app/dist ./dist
+COPY package.json server.js app.js index.html ./
+COPY styles ./styles
+COPY public ./public
 
 USER bun
 EXPOSE 80

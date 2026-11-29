@@ -1,3 +1,323 @@
-@import "./reset.css";
-@import "./typography.css";
-@import "./components.css";
+@layer reset {
+  *,
+  *:before,
+  *:after {
+    box-sizing: border-box;
+  }
+  * {
+    margin: 0;
+  }
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    scrollbar-gutter: stable;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+  body {
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+    min-height: 100dvh;
+    line-height: 1.5;
+  }
+  :where(h1, h2, h3, h4, h5, h6) {
+    text-wrap: balance;
+    line-height: 1.15;
+  }
+  :where(p, li, figcaption) {
+    text-wrap: pretty;
+  }
+  :where(p, h1, h2, h3, h4, h5, h6) {
+    overflow-wrap: break-word;
+  }
+  :where(ul, ol)[role="list"] {
+    list-style: none;
+    padding: 0;
+  }
+  :where(a:not([class])) {
+    color: currentColor;
+    text-decoration-skip-ink: auto;
+    text-underline-offset: 0.2em;
+  }
+  :where(img, picture, video, canvas, svg) {
+    display: block;
+    max-width: 100%;
+  }
+  :where(img, video) {
+    height: auto;
+  }
+  :where(input, button, textarea, select) {
+    font: inherit;
+    letter-spacing: inherit;
+    color: inherit;
+  }
+  :where(button, [type="button"], [type="submit"], [type="reset"]) {
+    cursor: pointer;
+  }
+  :where(textarea:not([rows])) {
+    min-height: 10em;
+  }
+  :where(textarea) {
+    resize: vertical;
+  }
+  :where([hidden]:not([hidden="until-found"])) {
+    display: none !important;
+  }
+  :where(:target) {
+    scroll-margin-block: 5ex;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *:before,
+    *:after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      scroll-behavior: auto !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+body {
+  font-family:
+    Iowan Old Style,
+    Palatino Linotype,
+    Book Antiqua,
+    Georgia,
+    serif;
+}
+:root {
+  --font-ui:
+    system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color-scheme: light;
+  color: #1b1c19;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  background: #fff;
+}
+body {
+  color: #2a2b26;
+  background: #fff;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+a:hover {
+  color: #4f6039;
+}
+a:focus-visible {
+  outline: 2px solid #4f6039;
+  outline-offset: 5px;
+  border-radius: 2px;
+}
+.icon {
+  display: block;
+  width: 14px;
+  height: 14px;
+}
+.focus-marker .icon {
+  width: 16px;
+  height: 16px;
+}
+.app-shell {
+  --page-padding: clamp(1.25rem,5vw,2.5rem);
+  padding: clamp(2.5rem, 9vh, 6.5rem) var(--page-padding) 2rem;
+  min-height: 100vh;
+}
+.home {
+  width: min(100%, 38rem);
+  margin-inline-start: auto;
+  margin-inline-end: auto;
+}
+.home-content {
+  min-width: 0;
+}
+.portrait {
+  display: none;
+}
+.site-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1.5rem;
+  margin-bottom: clamp(3rem, 8vh, 5.5rem);
+}
+.wordmark {
+  letter-spacing: -0.07em;
+  font-size: 1.9rem;
+  font-weight: 600;
+  line-height: 1;
+}
+.wordmark-at {
+  color: #6b6c63;
+}
+.social-links {
+  display: flex;
+  color: #6b6c63;
+  font-family: var(--font-ui);
+  gap: 1.25rem;
+  font-size: 0.75rem;
+}
+.social-links a,
+.site-footer a {
+  transition: color 0.16s;
+}
+.social-links span,
+.site-footer a span {
+  display: inline-block;
+  color: #77786e;
+  margin-left: 0.15rem;
+  transition:
+    transform 0.16s,
+    color 0.16s;
+}
+.social-links a:hover span,
+.site-footer a:hover span {
+  color: currentColor;
+  transform: translate(2px, -2px);
+}
+.section-topline {
+  display: flex;
+  border-bottom: 1px solid #deddd3;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  padding-bottom: 0.8rem;
+}
+.section-topline h1 {
+  color: #6b6c63;
+  font-family: var(--font-ui);
+  font-size: 0.8rem;
+  font-weight: 400;
+}
+.availability {
+  color: #66675f;
+  font-family: var(--font-ui);
+  font-size: 0.7rem;
+}
+.bio-copy {
+  color: #2a2b26;
+  padding-top: 1.45rem;
+  font-size: clamp(1.08rem, 2.3vw, 1.23rem);
+  line-height: 1.65;
+}
+.bio-copy p + p {
+  margin-top: 1.25rem;
+}
+.content-section {
+  margin-top: clamp(3.2rem, 8vh, 4.5rem);
+}
+.section-heading {
+  border-bottom: 1px solid #deddd3;
+  padding-bottom: 1rem;
+}
+.eyebrow {
+  color: #66675f;
+  font-family: var(--font-ui);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin-bottom: 0.35rem;
+  font-size: 0.65rem;
+}
+.section-heading h2 {
+  letter-spacing: -0.035em;
+  font-size: 1.45rem;
+  font-weight: 500;
+}
+.focus-list {
+  display: grid;
+  list-style: none;
+  gap: 1.35rem;
+  padding: 1.45rem 0 0;
+}
+.focus-item {
+  display: grid;
+  grid-template-columns: 1.5rem 1fr;
+  gap: 0.35rem;
+}
+.focus-marker {
+  color: #4f6039;
+  padding-top: 0.08rem;
+  font-size: 1rem;
+}
+.focus-item h3 {
+  font-size: 1.02rem;
+  font-weight: 500;
+}
+.focus-item p,
+.writing-copy {
+  color: #a5a498;
+  margin-top: 0.25rem;
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+.writing-copy {
+  max-width: 32rem;
+  padding-top: 1.35rem;
+  font-size: 1.05rem;
+}
+.site-footer {
+  display: flex;
+  color: #77786e;
+  font-family: var(--font-ui);
+  border-top: 1px solid #deddd3;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  margin-top: clamp(3.5rem, 9vh, 5.5rem);
+  padding-top: 1.15rem;
+  font-size: 0.7rem;
+}
+.site-footer a {
+  color: #6b6c63;
+}
+@media (min-width: 960px) {
+  .home {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(17rem, 0.72fr);
+    align-items: start;
+    gap: clamp(3rem, 7vw, 6rem);
+    width: min(100%, 72rem);
+  }
+  .portrait {
+    position: sticky;
+    display: block;
+    justify-self: end;
+    width: min(100%, 56.2dvh - 4.496rem);
+    margin: 0;
+    top: 3rem;
+  }
+  .portrait-image {
+    object-fit: contain;
+    border: 1px solid #deddd3;
+    border-radius: 12px;
+    width: 100%;
+    height: auto;
+  }
+  .portrait-caption {
+    color: #66675f;
+    font-family: var(--font-ui);
+    letter-spacing: 0.02em;
+    margin-top: 0.7rem;
+    font-size: 0.65rem;
+  }
+}
+@media (max-width: 480px) {
+  .site-header {
+    margin-bottom: 3.25rem;
+  }
+  .wordmark {
+    font-size: 1.7rem;
+  }
+  .social-links {
+    gap: 0.9rem;
+  }
+  .section-topline {
+    flex-direction: column;
+    align-items: start;
+    gap: 0.65rem;
+  }
+}

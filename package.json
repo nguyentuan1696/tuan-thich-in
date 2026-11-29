@@ -5,9 +5,8 @@
   "type": "module",
   "scripts": {
     "dev": "bun server.js",
-    "build": "bun run build.js",
-    "start": "bun server.js dist",
-    "preview": "bun run build && bun run start",
+    "start": "bun server.js",
+    "preview": "bun start",
     "lint": "bun lint",
     "lint:fix": "bun lint --fix",
     "format": "bun fmt",

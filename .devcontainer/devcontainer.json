@@ -4,5 +4,5 @@
   "features": {
     "ghcr.io/shyim/devcontainers-features/bun:0": {}
   },
-  "forwardPorts": [3000]
+  "forwardPorts": [3004]
 }
